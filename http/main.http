@@ -1,0 +1,21 @@
+@base_url=http://localhost:9081
+@hello_world_base_url={{base_url}}/v1/hello-world
+@health_base_url={{base_url}}/v1/health
+@mbiodata_base_url={{base_url}}/v1/m-biodata
+
+# === hello-world
+### hello-world/hello
+curl -X GET --location {{hello_world_base_url}}/hello
+
+### hello-world/a
+curl -X GET --location {{hello_world_base_url}}/a
+
+### hello-world/log
+curl -X GET --location {{hello_world_base_url}}/log?logLevel=info
+
+### hello-world/error
+curl -X GET --location {{hello_world_base_url}}/error?errorType=bad_request
+
+# === health
+### health/status
+curl -X GET --location {{health_base_url}}/status
